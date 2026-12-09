@@ -14,18 +14,17 @@ services:
     healthCheckPath: /health
     envVars:
       - key: NODE_VERSION
-        value: 20.18.0
+        value: "22"
       - key: NODE_ENV
         value: production
-      - key: MONGO_URL
-        value: mongodb+srv://rentease_admin:jeJwsMTWpcEM5eGx@cluster0.iwgxscu.mongodb.net/rentease_admin?appName=Cluster0
       - key: MONGO_DB_NAME
         value: rentease_nepal
-      - key: JWT_SECRET
-        value: KwjHI7UedIdcM8BYeLosXKIQxEzUNzhk
-      - key: GOOGLE_CLIENT_ID
-        value: 963679257311-ek9ereusnmh5m413mi5dek7ka93fu3ab.apps.googleusercontent.com
-      - key: GOOGLE_CLIENT_SECRET
-        value: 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
       - key: CLIENT_URL
         value: https://rentease-nepal.vercel.app,http://localhost:3000
+      # Secrets: set these in the Render dashboard (Environment tab). sync: false keeps them out of git.
+      - key: MONGO_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
