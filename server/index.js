@@ -3,6 +3,7 @@ const app = express();
 const mongoose = require("mongoose");
 require("dotenv").config();
 const cors = require("cors");
+const { normalizeMongoUrl, describeMongoUrl } = require("./utils/mongoUrl");
 
 const authRoutes = require("./routes/auth.js");
 const listingRoutes = require("./routes/listing.js");
@@ -59,8 +60,13 @@ if (!process.env.MONGO_URL) {
   process.exit(1);
 }
 
+const mongoUrl = normalizeMongoUrl(process.env.MONGO_URL);
+if (mongoUrl !== process.env.MONGO_URL) {
+  console.warn("MONGO_URL had formatting problems (spaces/quotes or unencoded password characters); using a corrected copy.");
+}
+
 mongoose
-  .connect(process.env.MONGO_URL, {
+  .connect(mongoUrl, {
     dbName: DB_NAME,
   })
   .then(() => {
@@ -69,6 +75,7 @@ mongoose
   })
   .catch((err) => {
     console.error("MongoDB connection failed:", err.message);
-    console.error("Check MONGO_URL, database user password, and Atlas Network Access (0.0.0.0/0).");
+    console.error("MONGO_URL check (password hidden):\n" + describeMongoUrl(process.env.MONGO_URL));
+    console.error("Also check the database user's password in Atlas and Network Access (0.0.0.0/0).");
     process.exit(1);
   });
